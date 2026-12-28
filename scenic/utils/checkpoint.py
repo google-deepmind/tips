@@ -28,7 +28,7 @@ def load_checkpoint(
 ) -> t.Dict[str, np.ndarray]:
   """Loads a TIPS checkpoint and checks that the parameters are compatible."""
   params_to_load_flat = flax.traverse_util.flatten_dict(params_to_load, sep='/')
-  params_loaded_flat = dict(np.load(checkpoint_path, allow_pickle=True))
+  params_loaded_flat = dict(np.load(checkpoint_path, allow_pickle=False))
 
   # Check that params to load are in the checkpoint, and have identical shapes.
   for k in params_to_load_flat:
